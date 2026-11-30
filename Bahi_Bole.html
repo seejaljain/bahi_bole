@@ -1243,4 +1243,19 @@ const _c=window.cmd;window.cmd=function(t){
  return _c.apply(this,arguments)}})();
 </script><script id="cine8-js">/* kam likha hua: offline chip chhupa diya, "awaaz taiyaar" line kuch second baad hat jaati hai */
 (()=>{const st=document.createElement('style');st.textContent='#cbadge{display:none!important}';document.head.appendChild(st);const o=document.getElementById('x_ost');if(!o)return;let t=0;new MutationObserver(()=>{if(/taiyaar/i.test(o.textContent)){clearTimeout(t);t=setTimeout(()=>{if(/taiyaar/i.test(o.textContent))o.textContent=''},3500)}}).observe(o,{childList:true,characterData:true,subtree:true})})();
-</script></body></html>
+</script><script id="cine9-js">/* "Sunita ko aadhe kilo chini leni hai": aadha/aadhe = 0.5 aur "leni hai / lena hai" = liya (bikri) */
+(()=>{const _c=window.cmd;
+const UNIT='kg|kilo|kilos|litre|liter|ltr|packet|pkt|piece|pcs|dabba|dozen|gram|\u0915\u093f\u0932\u094b|\u0915\u0947\u091c\u0940|\u0932\u0940\u091f\u0930|\u0932\u093f\u091f\u0930|\u092a\u0948\u0915\u0947\u091f|\u092a\u0948\u0915\u091f|\u0921\u093f\u092c\u094d\u092c\u093e|\u0921\u093f\u092c\u094d\u092c\u0947|\u0926\u0930\u094d\u091c\u0928|\u0917\u094d\u0930\u093e\u092e|\u092a\u0940\u0938';
+const HALF=new RegExp('(^|\\s)(aadha|aadhe|aadhi|aadhaa|adha|adhe|adhi|\u0906\u0927\u093e|\u0906\u0927\u0947|\u0906\u0927\u0940|\u0905\u0927\u093e|\u0905\u0927\u0947)(?=\\s+('+UNIT+')(\\s|$))','g');
+const HASU=new RegExp('(^|\\s)('+UNIT+')(\\s|$)');
+const TAKE=/(^|\s)(leni|lena|lene|leta|leti|lega|legi|lenge|lunga|lungi|\u0932\u0947\u0928\u0940|\u0932\u0947\u0928\u093e|\u0932\u0947\u0928\u0947|\u0932\u0947\u0924\u093e|\u0932\u0947\u0924\u0940|\u0932\u0947\u0917\u093e|\u0932\u0947\u0917\u0940|\u0932\u0947\u0902\u0917\u0947|\u0932\u0942\u0901\u0917\u093e|\u0932\u0942\u0902\u0917\u093e|\u0932\u0942\u0901\u0917\u0940)(\s+(hai|hain|he|h|\u0939\u0948|\u0939\u0948\u0902))?(?=\s|$)/g;
+const QWORD=/(^|\s)(kya|kitna|kitne|kitni|mangwana|mangwau|order|restock|stock)(\s|$)|\u0915\u094d\u092f\u093e|\u0915\u093f\u0924\u0928/;
+window.cmd=function(t){
+ try{let s=' '+String(t)+' ';
+  s=s.replace(HALF,'$10.5');
+  if(HASU.test(s)&&!QWORD.test(s))s=s.replace(TAKE,'$1liya');
+  t=s.replace(/\s+/g,' ').trim()}catch(e){}
+ return _c.apply(this,[t].concat([].slice.call(arguments,1)))};
+})();
+</script>
+</body></html>
